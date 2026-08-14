@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RailConnect — Train Booking UI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="top-strip">
+    <div class="top-left">
+      <span>🚆 Indian Rail Journey</span>
+      <span>•</span>
+      <span>Safety</span>
+      <span>Security</span>
+      <span>Punctuality</span>
+    </div>
+    <div class="top-right">
+      <button class="text-btn">A-</button>
+      <button class="text-btn">A</button>
+      <button class="text-btn">A+</button>
+      <span class="divider"></span>
+      <button class="text-btn">English ▾</button>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <a class="brand" href="#">
+      <span class="brand-mark">🚆</span>
+      <span>
+        <strong>Rail<span>Connect</span></strong>
+        <small>Train Booking Portal</small>
+      </span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle">☰</button>
+
+    <nav id="mainNav">
+      <a class="active" href="#home">Home</a>
+      <a href="#trains">Trains</a>
+      <a href="#services">Services</a>
+      <a href="#tourism">Tourism</a>
+      <a href="#offers">Offers</a>
+      <a href="#help">Help</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="login-btn" id="loginBtn">Login / Register</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="slides">
+        <div class="slide slide-1 active-slide">
+          <div class="scene scene-1"></div>
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <span class="eyebrow">TRAVEL SMART • TRAVEL SAFE</span>
+            <h1>Your journey<br><span>starts here.</span></h1>
+            <p>Search trains, compare availability and plan your next railway journey with ease.</p>
+          </div>
+        </div>
+
+        <div class="slide slide-2">
+          <div class="scene scene-2"></div>
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <span class="eyebrow">DISCOVER INDIA</span>
+            <h1>Explore India<br><span>by rail.</span></h1>
+            <p>Travel through beautiful landscapes and connect with destinations across India.</p>
+          </div>
+        </div>
+
+        <div class="slide slide-3">
+          <div class="scene scene-3"></div>
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <span class="eyebrow">COMFORT • CONVENIENCE</span>
+            <h1>Every track<br><span>has a story.</span></h1>
+            <p>Plan your journey and enjoy the view from one destination to the next.</p>
+          </div>
+        </div>
+
+        <div class="slide slide-4">
+          <div class="scene scene-4"></div>
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <span class="eyebrow">FAST • MODERN • CONNECTED</span>
+            <h1>Move forward<br><span>with confidence.</span></h1>
+            <p>A modern railway experience for your next adventure.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-controls">
+        <button class="prev" id="prevSlide" aria-label="Previous slide">‹</button>
+        <div class="dots" id="dots">
+          <button class="dot active-dot" data-slide="0"></button>
+          <button class="dot" data-slide="1"></button>
+          <button class="dot" data-slide="2"></button>
+          <button class="dot" data-slide="3"></button>
+        </div>
+        <button class="next" id="nextSlide" aria-label="Next slide">›</button>
+      </div>
+
+      <section class="booking-card" id="trains">
+        <div class="booking-tabs">
+          <button class="booking-tab active" data-tab="book">▣ &nbsp; BOOK TICKET</button>
+          <button class="booking-tab" data-tab="pnr">✓ &nbsp; PNR STATUS</button>
+          <button class="booking-tab" data-tab="vacancy">▤ &nbsp; CHARTS / VACANCY</button>
+        </div>
+
+        <div class="booking-body" id="bookingBody">
+          <div class="booking-heading">
+            <div>
+              <span class="mini-label">PLAN YOUR JOURNEY</span>
+              <h2>Book Ticket</h2>
+            </div>
+            <button class="swap-btn" id="swapBtn" title="Swap stations">⇄</button>
+          </div>
+
+          <div class="route-grid">
+            <label class="field">
+              <span>From</span>
+              <div class="input-wrap">
+                <b>➤</b>
+                <input id="fromStation" list="stations" placeholder="Enter source station">
+              </div>
+            </label>
+
+            <label class="field">
+              <span>To</span>
+              <div class="input-wrap">
+                <b>⌖</b>
+                <input id="toStation" list="stations" placeholder="Enter destination">
+              </div>
+            </label>
+          </div>
+
+          <datalist id="stations">
+            <option value="Bengaluru (SBC)"></option>
+            <option value="New Delhi (NDLS)"></option>
+            <option value="Mumbai Central (MMCT)"></option>
+            <option value="Hyderabad (HYB)"></option>
+            <option value="Pune (PUNE)"></option>
+            <option value="Kalaburagi (KLBG)"></option>
+            <option value="Chennai Central (MAS)"></option>
+            <option value="Mysuru (MYS)"></option>
+            <option value="Kolkata (HWH)"></option>
+          </datalist>
+
+          <div class="details-grid">
+            <label class="field">
+              <span>Journey Date</span>
+              <div class="input-wrap">
+                <b>▣</b>
+                <input id="journeyDate" type="date">
+              </div>
+            </label>
+
+            <label class="field">
+              <span>Class</span>
+              <div class="input-wrap">
+                <b>▤</b>
+                <select id="travelClass">
+                  <option>All Classes</option>
+                  <option>AC First Class (1A)</option>
+                  <option>AC 2 Tier (2A)</option>
+                  <option>AC 3 Tier (3A)</option>
+                  <option>Executive Chair Car (EC)</option>
+                  <option>Chair Car (CC)</option>
+                  <option>Sleeper (SL)</option>
+                  <option>Second Sitting (2S)</option>
+                </select>
+              </div>
+            </label>
+
+            <label class="field">
+              <span>Quota</span>
+              <div class="input-wrap">
+                <b>▦</b>
+                <select id="quota">
+                  <option>General</option>
+                  <option>Tatkal</option>
+                  <option>Premium Tatkal</option>
+                  <option>Ladies</option>
+                  <option>Senior Citizen</option>
+                </select>
+              </div>
+            </label>
+          </div>
+
+          <div class="checks">
+            <label><input type="checkbox" id="pwd"> Person With Disability Concession</label>
+            <label><input type="checkbox" id="flexible"> Flexible With Date</label>
+            <label><input type="checkbox" id="pass"> Railway Pass Concession</label>
+          </div>
+
+          <button class="search-btn" id="searchBtn">
+            Search Trains <span>→</span>
+          </button>
+          <p class="demo-note">Frontend demonstration • No real ticket booking is performed.</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="quick-section" id="services">
+      <div class="section-title">
+        <span>EXPLORE MORE</span>
+        <h2>Travel services at a glance</h2>
+        <p>Useful shortcuts for planning and managing your journey.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card"><div class="service-icon">🎫</div><h3>PNR Status</h3><p>Check your booking status quickly.</p><button data-action="pnr">Check Status →</button></article>
+        <article class="service-card"><div class="service-icon">🚄</div><h3>Train Schedule</h3><p>Explore routes, timings and stations.</p><button data-action="schedule">View Schedule →</button></article>
+        <article class="service-card"><div class="service-icon">🏨</div><h3>Hotels & Stays</h3><p>Find convenient stays near your destination.</p><button data-action="hotels">Explore Hotels →</button></article>
+        <article class="service-card"><div class="service-icon">🌏</div><h3>Tourism</h3><p>Discover holiday packages and destinations.</p><button data-action="tourism">Explore Tourism →</button></article>
+      </div>
+    </section>
+
+    <section class="feature-band" id="tourism">
+      <div>
+        <span class="eyebrow dark">PLAN • BOOK • TRAVEL</span>
+        <h2>One place for your<br>railway journey.</h2>
+        <p>Designed with a clean interface, quick actions and a responsive layout for desktop and mobile.</p>
+      </div>
+      <div class="feature-stats">
+        <div><strong>24×7</strong><span>Access</span></div>
+        <div><strong>1000+</strong><span>Routes</span></div>
+        <div><strong>∞</strong><span>Journeys</span></div>
+      </div>
+    </section>
+
+    <section class="offers" id="offers">
+      <div class="section-title">
+        <span>TRAVEL INSPIRATION</span>
+        <h2>Make your next journey special</h2>
+      </div>
+      <div class="offer-grid">
+        <div class="offer-card offer-one"><div><span>WEEKEND GETAWAY</span><h3>Discover new places.</h3><button>Explore</button></div></div>
+        <div class="offer-card offer-two"><div><span>FAMILY TRAVEL</span><h3>Journeys together.</h3><button>Explore</button></div></div>
+        <div class="offer-card offer-three"><div><span>HERITAGE INDIA</span><h3>Travel through time.</h3><button>Explore</button></div></div>
+      </div>
+    </section>
+
+    <section class="help-section" id="help">
+      <div>
+        <span class="mini-label">NEED HELP?</span>
+        <h2>We're here to make travel simpler.</h2>
+        <p>Use the navigation above to explore this frontend demo, or contact support in a real implementation.</p>
+      </div>
+      <button class="outline-btn" id="helpBtn">Contact Support</button>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-main">
+      <div>
+        <div class="footer-brand">🚆 <strong>RailConnect</strong></div>
+        <p>A polished railway booking frontend recreation inspired by the supplied reference image.</p>
+      </div>
+      <div><h4>Quick Links</h4><a href="#home">Home</a><a href="#trains">Book Ticket</a><a href="#services">Services</a></div>
+      <div><h4>Support</h4><a href="#help">Help Centre</a><a href="#">Terms</a><a href="#">Privacy</a></div>
+      <div><h4>Connect</h4><p>support@example.com</p><p>1800-000-000</p></div>
+    </div>
+    <div class="footer-bottom">© 2026 RailConnect UI Demo · For frontend demonstration only. Not affiliated with IRCTC.</div>
+  </footer>
+
+  <div class="modal" id="loginModal">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose">×</button>
+      <div class="modal-icon">🚆</div>
+      <h2>Welcome back</h2>
+      <p>Sign in to continue your travel planning.</p>
+      <label class="field"><span>Username / Email</span><input class="modal-input" placeholder="Enter username"></label>
+      <label class="field"><span>Password</span><input class="modal-input" type="password" placeholder="Enter password"></label>
+      <button class="search-btn" id="demoLogin">Login</button>
+      <small>This is a UI-only demo.</small>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
